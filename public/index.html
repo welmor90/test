@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plex Watchlist Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="branding">
+          <span class="badge">Beta</span>
+          <h1>Plex Watchlist Checker</h1>
+        </div>
+        <div class="controls">
+          <button id="tokenToggle" class="glass-button subtle" type="button" aria-expanded="false">
+            Plex Token
+          </button>
+          <button id="checkButton" class="glass-button" type="button">
+            Watchlist prüfen
+          </button>
+        </div>
+      </header>
+
+      <section id="tokenPanel" class="token-panel" hidden>
+        <div class="token-panel__content">
+          <label for="plexToken" class="token-panel__label">Plex Token</label>
+          <div class="token-panel__input-group">
+            <input
+              type="password"
+              id="plexToken"
+              autocomplete="off"
+              placeholder="X-Plex-Token"
+            />
+            <button id="saveToken" class="glass-button" type="button">Speichern</button>
+          </div>
+          <p class="token-panel__hint">
+            Dein Token wird nur lokal im Browser gespeichert.
+          </p>
+        </div>
+      </section>
+
+      <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+
+      <main class="dashboard">
+        <div class="card">
+          <header class="card__header available">
+            <span class="status-dot"></span>
+            <h2>Verfügbar</h2>
+          </header>
+          <div class="card__body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Titel</th>
+                  <th>Jahr</th>
+                  <th>Genre</th>
+                  <th>IMDb</th>
+                </tr>
+              </thead>
+              <tbody id="availableBody">
+                <tr class="placeholder">
+                  <td colspan="4">Noch keine Daten geladen.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <header class="card__header missing">
+            <span class="status-dot"></span>
+            <h2>Fehlend</h2>
+          </header>
+          <div class="card__body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Titel</th>
+                  <th>Jahr</th>
+                  <th>Genre</th>
+                  <th>IMDb</th>
+                </tr>
+              </thead>
+              <tbody id="missingBody">
+                <tr class="placeholder">
+                  <td colspan="4">Noch keine Daten geladen.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>
+          Entwickelt für Plex Power-User • <a href="https://plex.tv" target="_blank" rel="noreferrer">plex.tv</a>
+        </p>
+      </footer>
+    </div>
+
+    <template id="rowTemplate">
+      <tr>
+        <td class="title"></td>
+        <td class="year"></td>
+        <td class="genre"></td>
+        <td class="imdb"></td>
+      </tr>
+    </template>
+
+    <script src="/main.js" type="module"></script>
+  </body>
+</html>
